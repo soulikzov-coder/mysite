@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellMine — Лучший гриферский сервер</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container { text-align: center; padding: 20px; }
+        h1 { font-size: 3rem; margin-bottom: 10px; color: #00ff88; }
+        p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.8; }
+        .ip-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid #00ff88;
+        }
+        .ip-box:hover { background: rgba(0,255,136,0.2); }
+        .online { margin-top: 20px; font-size: 0.9rem; opacity: 0.7; }
+        .socials { margin-top: 30px; }
+        .socials a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ WellMine</h1>
+        <p>Лучший гриферский сервер!</p>
+        <div class="ip-box" onclick="copyIP()">
+            🎮 mc.wellmine.fun
+        </div>
+        <div class="online" id="online">🟢 Онлайн: загрузка...</div>
+        <div class="socials">
+            <a href="#">Discord</a>
+            <a href="#">VK</a>
+            <a href="#">Telegram</a>
+        </div>
+    </div>
+    <script>
+        function copyIP() {
+            navigator.clipboard.writeText('mc.wellmine.fun');
+            alert('IP скопирован: mc.wellmine.fun');
+        }
+        // Виджет онлайна
+        fetch('https://api.mcsrvstat.eu/2/mc.wellmine.fun')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('online').innerHTML = 
+                    '🟢 Онлайн: ' + (d.online || 0) + ' / ' + (d.players || '?');
+            })
+            .catch(() => {
+                document.getElementById('online').innerHTML = '🟢 Онлайн: --';
+            });
+    </script>
+</body>
+</html>
